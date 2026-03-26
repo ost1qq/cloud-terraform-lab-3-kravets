@@ -12,7 +12,7 @@ resource "aws_vpc" "main" {
   cidr_block           = var.vpc_cidr
   enable_dns_support   = true
   enable_dns_hostnames = true
-  tags = merge(local.common_tags, { Name = "${var.prefix}-vpc" })
+  tags                 = merge(local.common_tags, { Name = "${var.prefix}-vpc" })
 }
 
 # 2. Створення підмереж у різних зонах доступності
@@ -21,7 +21,7 @@ resource "aws_subnet" "subnet_a" {
   cidr_block              = var.subnet_a_cidr
   availability_zone       = "eu-central-1a"
   map_public_ip_on_launch = true
-  tags = merge(local.common_tags, { Name = "${var.prefix}-subnet-a" })
+  tags                    = merge(local.common_tags, { Name = "${var.prefix}-subnet-a" })
 }
 
 resource "aws_subnet" "subnet_b" {
@@ -29,13 +29,13 @@ resource "aws_subnet" "subnet_b" {
   cidr_block              = var.subnet_b_cidr
   availability_zone       = "eu-central-1b"
   map_public_ip_on_launch = true
-  tags = merge(local.common_tags, { Name = "${var.prefix}-subnet-b" })
+  tags                    = merge(local.common_tags, { Name = "${var.prefix}-subnet-b" })
 }
 
 # 3. Маршрутизація трафіку в Інтернет
 resource "aws_internet_gateway" "igw" {
   vpc_id = aws_vpc.main.id
-  tags = merge(local.common_tags, { Name = "${var.prefix}-igw" })
+  tags   = merge(local.common_tags, { Name = "${var.prefix}-igw" })
 }
 
 resource "aws_route_table" "public_rt" {

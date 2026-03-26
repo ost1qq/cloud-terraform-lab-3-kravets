@@ -6,7 +6,7 @@ variable "prefix" {
 variable "vpc_cidr" {
   description = "CIDR блок для розгортання VPC"
   type        = string
-  validation {  
+  validation {
     condition     = can(regex("^([0-9]{1,3}\\.){3}[0-9]{1,3}/[0-9]{1,2}$", var.vpc_cidr))
     error_message = "Помилка: Необхідно вказати валідний IPv4 CIDR блок (наприклад, 10.1.0.0/16)."
   }

@@ -26,6 +26,7 @@ cat <<EOF > ${DOC_ROOT}/index.html
 <!DOCTYPE html>
 <html>
 <head>
+  <meta charset="UTF-8">
   <title>Лабораторна робота №3 - IaC Terraform</title>
   <style>
     body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #e9ecef; color: #495057; text-align: center; padding-top: 10vh; }
@@ -58,8 +59,8 @@ cat <<EOF > $VHOST_CONF
 <VirtualHost *:${WEB_PORT}>
   ServerName ${SERVER_NAME}
   DocumentRoot ${DOC_ROOT}
-  ErrorLog \${APACHE_LOG_DIR}/custom_error.log
-  CustomLog \${APACHE_LOG_DIR}/custom_access.log combined
+  ErrorLog $${APACHE_LOG_DIR}/custom_error.log
+  CustomLog $${APACHE_LOG_DIR}/custom_access.log combined
 </VirtualHost>
 EOF
 
